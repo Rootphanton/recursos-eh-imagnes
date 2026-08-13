@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Gestión Documental Distrital · Huanuni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #003D7A;
+    --ink-soft: #4A739C;
+    --indigo-deep: #002244;
+    --paper: #F4F7FA;
+    --paper-raised: #FFFFFF;
+    --paper-line: #D0D7E2;
+    --paper-dark: #E6ECF2;
+    --brass: #FFCC00;
+    --brass-dark: #cca300;
+    --brick:#a63a2e;
+    --brick-soft:#f3e0dc;
+    --olive:#5c7a4b;
+    --olive-soft:#e4ead8;
+    --slate:#6b7590;
+
+    --font-display:'Fraunces', serif;
+    --font-body:'Public Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.5;
+  }
+  ::selection{background:var(--brass); color:#fff;}
+
+  a{color:inherit;}
+  button{font-family:inherit;}
+
+  /* subtle paper ruling texture */
+  .ruled{
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 27px,
+      var(--paper-line) 27px,
+      var(--paper-line) 28px
+    );
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--brass-dark);
+    outline-offset: 3px;
+  }
+
+  /* ============ HEADER ============ */
+  header.masthead{
+    background: var(--indigo-deep);
+    color: #f3ede0;
+    padding: 22px clamp(20px,4vw,56px) 20px;
+    border-bottom: 4px solid var(--brass);
+    position:relative;
+  }
+  .masthead-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:20px;
+    flex-wrap:wrap;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .masthead-eyebrow{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#c9b98a;
+    margin-bottom:6px;
+  }
+  .masthead-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(24px,3.4vw,38px);
+    margin:0;
+    letter-spacing:-.01em;
+  }
+  .masthead-sub{
+    margin:6px 0 0;
+    font-size:14.5px;
+    color:#cdd0dd;
+    font-weight:400;
+  }
+  .masthead-credit{
+    text-align:right;
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:#a9b0c4;
+    line-height:1.5;
+  }
+  .masthead-credit strong{
+    display:block;
+    color:#e9e2d0;
+    font-size:11.5px;
+    letter-spacing:.03em;
+  }
+  .user-strip{
+    max-width:1180px;
+    margin:14px auto 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:14px;
+    border-top:1px solid #2a3555;
+    font-size:13px;
+  }
+  .user-strip .who{color:#dfe1ea;}
+  .user-strip .who b{color:#f3ede0; font-weight:600;}
+  .user-strip .role-tag{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--brass);
+    border:1px solid var(--brass);
+    padding:2px 8px;
+    border-radius:2px;
+    margin-left:8px;
+  }
+  .link-quiet{
+    background:none;border:none;color:#c9ccd9;
+    font-size:13px; cursor:pointer; text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .link-quiet:hover{color:#fff;}
+
+  /* ============ LOGIN VIEW ============ */
+  .view-login{
+    min-height:calc(100vh - 132px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:56px 20px;
+  }
+  .login-card{
+    width:100%;
+    max-width:440px;
+    background:var(--paper-raised);
+    border:1px solid var(--paper-line);
+    box-shadow: 0 1px 0 var(--paper-line), 0 18px 40px -22px rgba(31,42,68,.35);
+    padding:38px 36px 32px;
+    position:relative;
+  }
+  .login-card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--brass), var(--olive));
+  }
+  .login-kicker{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--brass-dark);
+    margin-bottom:10px;
+  }
+  .login-card h1{
+    font-family:var(--font-display);
+    font-size:26px;
+    font-weight:600;
+    margin:0 0 10px;
+  }
+  .login-card p.lede{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin:0 0 26px;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    letter-spacing:.01em;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;
+    border:none;
+    border-bottom:1.5px solid var(--paper-line);
+    background:transparent;
+    font-family:var(--font-body);
+    font-size:15px;
+    color:var(--ink);
+    padding:8px 2px;
+    transition:border-color .15s ease;
+  }
+  .field select{ background:var(--paper-raised); border:1.5px solid var(--paper-line); padding:9px 8px;}
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--brass-dark);
+  }
+  .field .hint{font-size:12px; color:var(--slate); margin-top:5px;}
+  .field.required label::after{content:" *"; color:var(--brick);}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:1.5px solid var(--ink);
+    background:var(--ink);
+    color:#f6f0e4;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14px;
+    padding:11px 22px;
+    cursor:pointer;
+    letter-spacing:.01em;
+    transition: transform .12s ease, background .15s ease;
+  }
+  .btn:hover{ background:var(--indigo-deep); }
+  .btn:active{ transform: translateY(1px); }
+  .btn-block{width:100%;}
+  .btn-outline{
+    background:transparent;
+    color:var(--ink);
+    border:1.5px solid var(--ink);
+  }
+  .btn-outline:hover{ background:var(--ink); color:var(--paper); }
+  .btn-brass{ background:var(--brass); border-color:var(--brass-dark); color:#fff; }
+  .btn-brass:hover{ background:var(--brass-dark); }
+  .btn-small{ padding:7px 14px; font-size:12.5px; }
+
+  .login-foot{
+    margin-top:22px;
+    padding-top:16px;
+    border-top:1px dashed var(--paper-line);
+    font-size:12.5px;
+    color:var(--slate);
+  }
+  .login-demo-note{
+    margin-top:14px;
+    background:var(--olive-soft);
+    border:1px solid #cddab8;
+    padding:10px 12px;
+    font-size:12.5px;
+    color:#3c4f31;
+  }
+
+  .denial{
+    margin-top:16px;
+    background:var(--brick-soft);
+    border:1px solid #d9b6ae;
+    padding:12px 14px;
+    font-size:13.5px;
+    color:#7a2a20;
+    display:none;
+  }
+  .denial.show{display:block;}
+  .denial b{display:block; font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:3px;}
+
+  /* ============ APP SHELL ============ */
+  .view-app{display:none;}
+  .view-app.show{display:block;}
+  .view-login.hide{display:none;}
+
+  .app-wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding: 30px clamp(16px,3vw,32px) 60px;
+  }
+
+  .tabs{
+    display:flex;
+    gap:2px;
+    flex-wrap:wrap;
+    border-bottom:2px solid var(--ink);
+    margin-bottom:0;
+  }
+  .tab{
+    font-family:var(--font-body);
+    background:var(--paper-dark);
+    border:1px solid var(--paper-line);
+    border-bottom:none;
+    color:var(--ink-soft);
+    padding:12px 18px 10px;
+    cursor:pointer;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:.01em;
+    position:relative;
+    top:2px;
+  }
+  .tab .num{
+    font-family:var(--font-mono);
+    color:var(--brass-dark);
+    margin-right:7px;
+    font-weight:500;
+  }
+  .tab.active{
+    background:var(--paper-raised);
+    color:var(--ink);
+    border-color:var(--ink);
+    border-bottom:2px solid var(--paper-raised);
+    top:2px;
+  }
+  .tab:hover:not(.active){ background:#f1e6cd; }
+  .tab.locked::after{
+    content:"acceso restringido";
+    display:block;
+    font-family:var(--font-mono);
+    font-size:9.5px;
+    color:var(--brick);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin-top:2px;
+    font-weight:400;
+  }
+
+  .panel{
+    display:none;
+    background:var(--paper-raised);
+    border:1px solid var(--ink);
+    border-top:none;
+    padding: 30px clamp(18px,3vw,36px) 36px;
+  }
+  .panel.active{display:block;}
+
+  .panel-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:14px;
+    border-bottom:1px solid var(--paper-line);
+    padding-bottom:16px;
+    margin-bottom:24px;
+  }
+  .panel-head h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:24px;
+    margin:0 0 4px;
+  }
+  .panel-head p{
+    margin:0;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    max-width:52ch;
+  }
+
+  .filter-row{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    align-items:flex-end;
+    margin-bottom:22px;
+    padding:16px;
+    background:var(--paper-dark);
+    border:1px solid var(--paper-line);
+  }
+  .filter-row .field{margin-bottom:0; min-width:150px; flex:1;}
+  .filter-row .field.grow2{flex:2;}
+
+  /* list / registry style rows */
+  .registry{
+    border-top:1px solid var(--ink);
+  }
+  .registry-item{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:16px 4px;
+    border-bottom:1px solid var(--paper-line);
+    flex-wrap:wrap;
+  }
+  .registry-item:hover{ background: #fdf9f0; }
+  .ri-main{flex:1; min-width:220px;}
+  .ri-title{font-weight:600; font-size:15px; margin-bottom:4px;}
+  .ri-meta{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--slate);
+    letter-spacing:.02em;
+  }
+  .ri-meta span::after{content:" · "; color:var(--paper-line);}
+  .ri-meta span:last-child::after{content:"";}
+  .ri-action{
+    align-self:center;
+    font-size:13px;
+    font-weight:600;
+    color:var(--brass-dark);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    background:none; border:none; cursor:pointer;
+    white-space:nowrap;
+  }
+  .empty-note{
+    padding:30px 10px;
+    text-align:center;
+    color:var(--slate);
+    font-size:13.5px;
+    font-style:italic;
+  }
+
+  /* chips */
+  .chip-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;}
+  .chip{
+    font-size:12.5px;
+    font-weight:600;
+    padding:6px 14px;
+    border:1.5px solid var(--paper-line);
+    background:var(--paper-raised);
+    cursor:pointer;
+    color:var(--ink-soft);
+  }
+  .chip.active{ border-color:var(--ink); background:var(--ink); color:var(--paper); }
+
+  .comm-card{
+    border:1px solid var(--paper-line);
+    padding:18px 20px;
+    margin-bottom:14px;
+    background:var(--paper-raised);
+  }
+  .comm-date{ font-family:var(--font-mono); font-size:11px; color:var(--brass-dark); letter-spacing:.05em; text-transform:uppercase;}
+  .comm-title{font-family:var(--font-display); font-size:18px; font-weight:600; margin:6px 0 8px;}
+  .comm-excerpt{font-size:13.5px; color:var(--ink-soft); margin:0;}
+  .comm-detail{
+    display:none;
+    margin-top:12px;
+    padding-top:12px;
+    border-top:1px dashed var(--paper-line);
+    font-size:13.5px;
+    color:var(--ink);
+  }
+  .comm-card.open .comm-detail{display:block;}
+  .comm-toggle{
+    margin-top:10px;
+    background:none; border:none; padding:0;
+    color:var(--brass-dark); font-weight:600; font-size:13px;
+    text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+  }
+
+  /* form layout */
+  .form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 24px;
+  }
+  .form-grid .field.full{grid-column:1 / -1;}
+  @media (max-width:640px){ .form-grid{grid-template-columns:1fr;} }
+
+  .file-drop{
+    border:1.5px dashed var(--paper-line);
+    background:var(--paper-dark);
+    padding:18px;
+    text-align:center;
+    font-size:13px;
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .file-drop:hover{border-color:var(--brass-dark);}
+  .file-drop .fname{
+    display:block; margin-top:6px; font-family:var(--font-mono);
+    font-size:12px; color:var(--brass-dark); font-weight:600;
+  }
+
+  /* confirmation stamp */
+  .confirm-box{
+    display:none;
+    margin-top:26px;
+    padding:26px;
+    background:var(--olive-soft);
+    border:1px solid #c9d8b6;
+    align-items:center;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .confirm-box.show{display:flex;}
+  .stamp{
+    width:104px; height:104px;
+    border-radius:50%;
+    border:2.5px dashed var(--olive);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    transform:rotate(-8deg);
+    flex:0 0 auto;
+    background:rgba(255,255,255,.4);
+  }
+  .stamp small{font-family:var(--font-mono); font-size:8.5px; letter-spacing:.1em; color:#3c4f31; text-transform:uppercase;}
+  .stamp .code{font-family:var(--font-mono); font-weight:600; font-size:14.5px; color:#3c4f31; margin-top:3px;}
+  .confirm-text h3{margin:0 0 6px; font-family:var(--font-display); font-size:18px; color:#3c4f31;}
+  .confirm-text p{margin:0; font-size:13.5px; color:#3c4f31;}
+
+  /* status badges */
+  .status{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border-radius:2px;
+    display:inline-block;
+    white-space:nowrap;
+  }
+  .status.recibido{background:#e7e2cf; color:var(--brass-dark);}
+  .status.revision{background:#dde3f0; color:#3a4c8a;}
+  .status.derivado{background:#f0e2cf; color:#8a5a20;}
+  .status.concluido{background:var(--olive-soft); color:#3c4f31;}
+  .status.observado{background:var(--brick-soft); color:#7a2a20;}
+
+  /* admin gate */
+  .gate{
+    max-width:380px;
+    margin:20px auto 6px;
+    text-align:center;
+  }
+  .gate h3{font-family:var(--font-display); font-size:19px; margin-bottom:8px;}
+  .gate p{font-size:13px; color:var(--ink-soft); margin-bottom:18px;}
+  .gate input{
+    text-align:center; letter-spacing:.5em; font-family:var(--font-mono); font-size:20px;
+    width:100%; border:1.5px solid var(--paper-line); padding:12px; margin-bottom:12px; background:var(--paper-raised);
+  }
+
+  /* tables (bandeja / admin) */
+  table.reg-table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  table.reg-table th{
+    text-align:left;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--slate);
+    padding:10px 10px;
+    border-bottom:2px solid var(--ink);
+  }
+  table.reg-table td{
+    padding:12px 10px;
+    border-bottom:1px solid var(--paper-line);
+    vertical-align:top;
+  }
+  table.reg-table tr.selected td{background:#fbf3df;}
+  table.reg-table tbody tr{cursor:pointer;}
+  table.reg-table tbody tr:hover td{background:#fdf9f0;}
+
+  .detail-drawer{
+    margin-top:24px;
+    padding:22px;
+    border:1px solid var(--ink);
+    background:var(--paper-dark);
+    display:none;
+  }
+  .detail-drawer.show{display:block;}
+  .detail-drawer h4{font-family:var(--font-display); font-size:17px; margin:0 0 14px;}
+  .detail-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px 24px; margin-bottom:18px; font-size:13px;}
+  .detail-grid div span{display:block; font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--slate); margin-bottom:2px;}
+  .save-note{font-size:12.5px; color:var(--olive); font-weight:600; margin-left:12px; display:none;}
+  .save-note.show{display:inline;}
+
+  /* admin panel blocks */
+  .admin-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  @media (max-width:760px){ .admin-grid{grid-template-columns:1fr;} }
+  .admin-block{border:1px solid var(--paper-line); padding:18px 20px; background:var(--paper-dark);}
+  .admin-block h4{font-family:var(--font-display); font-size:16.5px; margin:0 0 4px;}
+  .admin-block .sub{font-size:12px; color:var(--slate); margin-bottom:14px;}
+  .mini-row{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--paper-line); font-size:13px;}
+  .mini-row:last-child{border-bottom:none;}
+  .mini-row .tag{font-family:var(--font-mono); font-size:10.5px; color:var(--brass-dark);}
+  .log-line{font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft); padding:5px 0; border-bottom:1px dotted var(--paper-line);}
+  .log-line b{color:var(--ink); font-weight:600;}
+
+  /* bottom info bands (always in app) */
+  .info-bands{
+    margin-top:40px;
+    border:1px dashed var(--paper-line);
+    padding:24px clamp(16px,3vw,30px);
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:26px;
+  }
+  @media (max-width:760px){ .info-bands{grid-template-columns:1fr;} }
+  .band h5{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--brass-dark);
+    margin:0 0 14px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--paper-line);
+  }
+  .band-flow{display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
+  .flow-step{
+    font-size:12.5px;
+    padding:8px 12px;
+    background:var(--paper-raised);
+    border:1px solid var(--paper-line);
+  }
+  .flow-step b{display:block; font-size:12.5px;}
+  .flow-step span{font-size:11px; color:var(--slate);}
+  .flow-arrow{color:var(--paper-line); font-family:var(--font-mono);}
+
+  .feature-grid{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    border-top:1px solid var(--ink);
+    border-left:1px solid var(--paper-line);
+  }
+  .feature-item{
+    padding:18px 16px;
+    border-right:1px solid var(--paper-line);
+    border-bottom:1px solid var(--paper-line);
+  }
+  .feature-item h6{font-family:var(--font-display); font-size:14px; margin:0 0 6px; font-weight:600;}
+  .feature-item p{font-size:12px; color:var(--ink-soft); margin:0;}
+
+  footer.site-foot{
+    background:var(--indigo-deep);
+    color:#a9b0c4;
+    text-align:center;
+    padding:16px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    border-top:3px solid var(--brass);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-row">
+    <div>
+      <div class="masthead-eyebrow">Dirección Distrital de Educación · Huanuni</div>
+      <h1 class="masthead-title">Sistema de Gestión Documental</h1>
+      <p class="masthead-sub">Publicación, consulta y recepción de documentación</p>
+    </div>
+    <div class="masthead-credit">
+      Realizado por
+      <strong>Tc. It. Israel Pedro Morochi Gabriel</strong>
+    </div>
+  </div>
+  <div class="user-strip" id="userStrip" style="display:none;">
+    <div class="who">Sesión de <b id="userNameLabel">—</b><span class="role-tag" id="userRoleLabel">personal</span></div>
+    <button class="link-quiet" onclick="cerrarSesion()">Cerrar sesión</button>
+  </div>
+</header>
+
+<!-- ============ LOGIN ============ -->
+<div class="view-login" id="viewLogin">
+  <div class="login-card">
+    <div class="login-kicker">Acceso al sistema</div>
+    <h1>Buenas, bienvenido/a</h1>
+    <p class="lede">Ingresa con tu usuario y contraseña para consultar instructivos, comunicados y registrar la documentación de tu unidad educativa.</p>
+
+    <div class="field required">
+      <label for="loginUser">Usuario</label>
+      <input type="text" id="loginUser" placeholder="tu.usuario" autocomplete="username">
+    </div>
+    <div class="field required">
+      <label for="loginPass">Contraseña</label>
+      <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+    </div>
+
+    <button class="btn btn-block" onclick="intentarIngreso()">Ingresar</button>
+
+    <div class="denial" id="loginDenial">
+      <b>Acceso denegado</b>
+      Credenciales incorrectas o usuario no autorizado. Revisa los datos e inténtalo otra vez.
+    </div>
+
+    <div class="login-demo-note">
+      Vista de demostración: la base de datos y la autenticación real todavía no están conectadas. Usa <b>docente / docente</b> para entrar como personal, o <b>admin / admin2026</b> para entrar como administrador.
+    </div>
+
+    <div class="login-foot">Personal distrital y unidades educativas de Huanuni. Si olvidaste tu contraseña, acércate a la Dirección Distrital.</div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="view-app" id="viewApp">
+  <div class="app-wrap">
+
+    <div class="tabs" id="tabsRow">
+      <button class="tab active" data-tab="instructivos"><span class="num">1</span>Instructivos</button>
+      <button class="tab" data-tab="comunicados"><span class="num">2</span>Comunicados</button>
+      <button class="tab" data-tab="recepcion"><span class="num">3</span>Recepción documental</button>
+      <button class="tab" data-tab="bandeja" id="tabBandeja"><span class="num">4</span>Bandeja de recepción</button>
+      <button class="tab" data-tab="admin" id="tabAdmin"><span class="num">5</span>Administración</button>
+    </div>
+
+    <!-- PANEL 1: INSTRUCTIVOS -->
+    <section class="panel active" id="panel-instructivos">
+      <div class="panel-head">
+        <div>
+          <h2>Instructivos</h2>
+          <p>Documentos de orientación técnica y pedagógica publicados para las unidades educativas del distrito.</p>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="field">
+          <label>Gestión</label>
+          <select id="fGestion"><option value="">Todas</option><option>2026</option><option>2025</option><option>2024</option></select>
+        </div>
+        <div class="field">
+          <label>Nivel</label>
+          <select id="fNivel"><option value="">Todos</option><option>Inicial</option><option>Primaria</option><option>Secundaria</option></select>
+        </div>
+        <div class="field">
+          <label>Tipo</label>
+          <select id="fTipo"><option value="">Todos</option><option>Instructivo</option><option>Guía</option><option>Formato</option></select>
+        </div>
+        <div class="field grow2">
+          <label>Palabra clave</label>
+          <input type="text" id="fBusqueda" placeholder="Ej.: evaluación, matrícula, PSP...">
+        </div>
+        <button class="btn btn-outline" onclick="filtrarInstructivos()">Buscar</button>
+      </div>
+
+      <div class="registry" id="listaInstructivos"></div>
+    </section>
+
+    <!-- PANEL 2: COMUNICADOS -->
+    <section class="panel" id="panel-comunicados">
+      <div class="panel-head">
+        <div>
+          <h2>Comunicados</h2>
+          <p>Circulares, avisos y comunicados recientes de la Dirección Distrital.</p>
+        </div>
+      </div>
+
+      <div class="chip-row" id="chipsComunicados">
+        <button class="chip active" data-cat="Todos">Todos</button>
+        <button class="chip" data-cat="Comunicado">Comunicados</button>
+        <button class="chip" data-cat="Circular">Circulares</button>
+        <button class="chip" data-cat="Aviso">Avisos</button>
+      </div>
+
+      <div id="listaComunicados"></div>
+    </section>
+
+    <!-- PANEL 3: RECEPCIÓN DOCUMENTAL -->
+    <section class="panel" id="panel-recepcion">
+      <div class="panel-head">
+        <div>
+          <h2>Recepción documental</h2>
+          <p>Completa el formulario para hacer llegar un documento a la Dirección Distrital. Al enviarlo, recibirás un número de seguimiento.</p>
+        </div>
+      </div>
+
+      <form id="formRecepcion" onsubmit="return enviarDocumento(event)">
+        <div class="form-grid">
+          <div class="field required">
+            <label for="rNombre">Nombre</label>
+            <input type="text" id="rNombre" required>
+          </div>
+          <div class="field required">
+            <label for="rApellido">Apellido</label>
+            <input type="text" id="rApellido" required>
+          </div>
+          <div class="field required">
+            <label for="rCargo">Cargo</label>
+            <input type="text" id="rCargo" placeholder="Ej.: Director/a, Docente, Administrativo" required>
+          </div>
+          <div class="field required">
+            <label for="rUnidad">Unidad educativa</label>
+            <input type="text" id="rUnidad" required>
+          </div>
+          <div class="field required">
+            <label for="rTipo">Tipo de documento</label>
+            <select id="rTipo" required>
+              <option value="">Selecciona una opción</option>
+              <option>Informe</option>
+              <option>Solicitud</option>
+              <option>Nota</option>
+              <option>Certificado</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rFecha">Fecha</label>
+            <input type="date" id="rFecha">
+          </div>
+          <div class="field full">
+            <label for="rDescripcion">Descripción</label>
+            <textarea id="rDescripcion" rows="3" placeholder="Cuenta brevemente de qué trata el documento"></textarea>
+          </div>
+          <div class="field full">
+            <label>Adjuntar archivo (PDF)</label>
+            <label class="file-drop" for="rArchivo">
+              Haz clic para elegir un archivo PDF, o suéltalo aquí
+              <span class="fname" id="fileNameShow"></span>
+            </label>
+            <input type="file" id="rArchivo" accept="application/pdf" style="display:none" onchange="mostrarNombreArchivo()">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-brass" style="margin-top:8px;">Enviar documento</button>
+      </form>
+
+      <div class="confirm-box" id="confirmBox">
+        <div class="stamp">
+          <small>Recibido</small>
+          <div class="code" id="confirmCode">REG-0000</div>
+        </div>
+        <div class="confirm-text">
+          <h3>Tu documento fue registrado</h3>
+          <p>Guarda este número para hacer seguimiento a tu trámite: <strong id="confirmCodeInline">REG-0000</strong>. La Dirección Distrital revisará tu documento a la brevedad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: BANDEJA (ADMIN) -->
+    <section class="panel" id="panel-bandeja">
+      <div id="gateBandeja" class="gate">
+        <h3>Panel del administrador</h3>
+        <p>Ingresa el PIN de administración para ver los documentos recibidos.</p>
+        <input type="password" maxlength="4" id="pinBandeja" placeholder="••••">
+        <button class="btn btn-outline btn-block" onclick="validarPin('bandeja')">Desbloquear</button>
+      </div>
+
+      <div id="contenidoBandeja" style="display:none;">
+        <div class="panel-head">
+          <div>
+            <h2>Bandeja de recepción</h2>
+            <p>Documentos recibidos de las unidades educativas. Selecciona uno para revisarlo y asignarle un estado.</p>
+          </div>
+        </div>
+
+        <table class="reg-table">
+          <thead>
+            <tr><th>Nº registro</th><th>Remitente</th><th>Unidad educativa</th><th>Tipo</th><th>Fecha</th><th>Estado</th></tr>
+          </thead>
+          <tbody id="bandejaTbody"></tbody>
+        </table>
+
+        <div class="detail-drawer" id="drawerBandeja">
+          <h4>Revisión de documento <span id="drawerCodigo"></span></h4>
+          <div class="detail-grid" id="drawerInfo"></div>
+
+          <div class="field">
+            <label for="drawerEstado">Asignar estado</label>
+            <select id="drawerEstado">
+              <option value="recibido">Recibido</option>
+              <option value="revision">En revisión</option>
+              <option value="derivado">Derivado</option>
+              <option value="concluido">Concluido</option>
+              <option value="observado">Observado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="drawerObs">Observaciones (si corresponde)</label>
+            <textarea id="drawerObs" rows="2" placeholder="Anota cualquier detalle relevante para quien envió el documento"></textarea>
+          </div>
+          <button class="btn btn-brass btn-small" onclick="guardarEstado()">Guardar cambios</button>
+          <span class="save-note" id="saveNote">Cambios guardados.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 5: ADMINISTRACIÓN -->
+    <section class="panel" id="panel-admin">
+      <div id="gateAdmin" class="gate">
+        <h3>Panel del administrador</h3>
+        <p>Ingresa el PIN de administración para ver la configuración del sistema.</p>
+        <input type="password" maxlength="4" id="pinAdmin" placeholder="••••">
+        <button class="btn btn-outline btn-block" onclick="validarPin('admin')">Desbloquear</button>
+      </div>
+
+      <div id="contenidoAdmin" style="display:none;">
+        <div class="panel-head">
+          <div>
+            <h2>Administración</h2>
+            <p>Usuarios, roles, actividad reciente y respaldo del sistema. Datos de ejemplo hasta conectar la base de datos.</p>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <div class="admin-block">
+            <h4>Gestión de usuarios</h4>
+            <div class="sub">Personas con acceso al sistema</div>
+            <div class="mini-row"><span>Israel Morochi Gabriel</span><span class="tag">administrador</span></div>
+            <div class="mini-row"><span>Rosa Quispe Fernández</span><span class="tag">personal distrital</span></div>
+            <div class="mini-row"><span>U.E. Litoral</span><span class="tag">unidad educativa</span></div>
+            <div class="mini-row"><span>U.E. 6 de Agosto</span><span class="tag">unidad educativa</span></div>
+          </div>
+
+          <div class="admin-block">
+            <h4>Roles y permisos</h4>
+            <div class="sub">Qué puede hacer cada rol</div>
+            <div class="mini-row"><span>Administrador</span><span class="tag">acceso total</span></div>
+            <div class="mini-row"><span>Personal distrital</span><span class="tag">consulta y revisión</span></div>
+            <div class="mini-row"><span>Unidad educativa</span><span class="tag">consulta y envío</span></div>
+          </div>
+
+          <div class="admin-block">
+            <h4>Bitácora de actividades</h4>
+            <div class="sub">Registro de las últimas acciones</div>
+            <div class="log-line"><b>08:14</b> — admin actualizó el estado de REG-0247 a "En revisión"</div>
+            <div class="log-line"><b>07:52</b> — U.E. Litoral envió un documento (REG-0248)</div>
+            <div class="log-line"><b>ayer</b> — admin publicó el comunicado "Cronograma de evaluación"</div>
+          </div>
+
+          <div class="admin-block">
+            <h4>Configuración del sistema</h4>
+            <div class="sub">Ajustes generales</div>
+            <div class="mini-row"><span>Registro de nuevos documentos</span><span class="tag">habilitado</span></div>
+            <div class="mini-row"><span>Notificaciones al administrador</span><span class="tag">activas</span></div>
+            <div class="mini-row"><span>Respaldo automático</span><span class="tag">diario, 23:00</span></div>
+          </div>
+
+          <div class="admin-block" style="grid-column:1 / -1;">
+            <h4>Respaldos y seguridad</h4>
+            <div class="sub">Estado de las copias de la información</div>
+            <div class="mini-row"><span>Copia local (servidor / disco duro)</span><span class="tag">al día</span></div>
+            <div class="mini-row"><span>Copia externa (nube institucional)</span><span class="tag">al día</span></div>
+            <div class="mini-row"><span>Verificación de integridad</span><span class="tag">sin observaciones</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANDAS INFERIORES -->
+    <div class="info-bands">
+      <div class="band">
+        <h5>Almacenamiento y respaldos</h5>
+        <div class="band-flow">
+          <div class="flow-step"><b>Base de datos</b><span>archivos + metadatos</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><b>Respaldo local</b><span>servidor / disco duro</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><b>Respaldo externo</b><span>nube institucional</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><b>Verificación</b><span>integridad de datos</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><b>Trazabilidad</b><span>conservación documental</span></div>
+        </div>
+      </div>
+      <div class="band">
+        <h5>Notificaciones</h5>
+        <div class="mini-row"><span>Nuevo documento recibido</span><span class="tag">al administrador</span></div>
+        <div class="mini-row"><span>Cambios de estado y observaciones</span><span class="tag">notificación interna</span></div>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-item"><h6>Acceso seguro</h6><p>Usuarios autorizados con autenticación.</p></div>
+      <div class="feature-item"><h6>Trazabilidad</h6><p>Registro de todas las acciones realizadas.</p></div>
+      <div class="feature-item"><h6>Disponibilidad</h6><p>Acceso a la información las 24 horas.</p></div>
+      <div class="feature-item"><h6>Respaldo 3-2-1</h6><p>Copia local, copia externa y copia en la nube.</p></div>
+      <div class="feature-item"><h6>Organización documental</h6><p>Clasificación y gestión eficiente.</p></div>
+      <div class="feature-item"><h6>Transparencia y eficiencia</h6><p>Procesos ágiles y confiables.</p></div>
+      <div class="feature-item"><h6>Reducción de uso de papel</h6><p>Compromiso con el medio ambiente.</p></div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="site-foot">Dirección Distrital de Educación Huanuni</footer>
+
+<script>
+/* ============================================================
+   Estado de la maqueta (todo en memoria — sin backend todavía)
+   ============================================================ */
+let sesion = null; // { nombre, rol }
+let siguienteRegistro = 249;
+
+const instructivos = [
+  {titulo:"Instructivo de matrícula y traspasos 2026", gestion:"2026", nivel:"Primaria", tipo:"Instructivo"},
+  {titulo:"Guía de evaluación por criterios", gestion:"2026", nivel:"Secundaria", tipo:"Guía"},
+  {titulo:"Formato de plan de desarrollo curricular", gestion:"2025", nivel:"Inicial", tipo:"Formato"},
+  {titulo:"Instructivo para proyectos socioproductivos", gestion:"2025", nivel:"Secundaria", tipo:"Instructivo"},
+  {titulo:"Guía de acompañamiento pedagógico", gestion:"2024", nivel:"Primaria", tipo:"Guía"},
+  {titulo:"Formato de informe trimestral", gestion:"2026", nivel:"Primaria", tipo:"Formato"},
+];
+
+const comunicados = [
+  {cat:"Comunicado", fecha:"04 ago 2026", titulo:"Cronograma de evaluación del primer semestre", texto:"Se comunica a todas las unidades educativas del distrito el cronograma oficial de evaluaciones del primer semestre, con fechas de entrega de libretas y reuniones de padres de familia."},
+  {cat:"Circular", fecha:"29 jul 2026", titulo:"Actualización del reglamento interno de asistencia", texto:"Se remite la actualización del reglamento interno referido al control de asistencia de personal docente y administrativo, vigente a partir de la presente gestión."},
+  {cat:"Aviso", fecha:"22 jul 2026", titulo:"Corte de energía programado en oficinas distritales", texto:"Se informa que el día viernes se realizará mantenimiento eléctrico en las oficinas de la Dirección Distrital, por lo que la atención presencial estará suspendida durante la mañana."},
+  {cat:"Comunicado", fecha:"15 jul 2026", titulo:"Convocatoria a capacitación docente", texto:"Se convoca al personal docente de todos los niveles a la jornada de capacitación sobre evaluación formativa, a realizarse en el auditorio distrital."},
+];
+
+const bandeja = [
+  {codigo:"REG-0247", nombre:"Marco Antonio Vila", cargo:"Director", unidad:"U.E. Litoral", tipo:"Informe", fecha:"05 ago 2026", estado:"revision", desc:"Informe trimestral de avance curricular.", obs:""},
+  {codigo:"REG-0248", nombre:"Elena Choque Mamani", cargo:"Docente", unidad:"U.E. 6 de Agosto", tipo:"Solicitud", fecha:"05 ago 2026", estado:"recibido", desc:"Solicitud de permiso por salud.", obs:""},
+  {codigo:"REG-0246", nombre:"Juan Pablo Ríos", cargo:"Administrativo", unidad:"U.E. Bolívar", tipo:"Nota", fecha:"03 ago 2026", estado:"concluido", desc:"Nota de conformidad de entrega de material.", obs:"Revisado y archivado sin observaciones."},
+];
+
+/* ============ LOGIN ============ */
+function intentarIngreso(){
+  const u = document.getElementById('loginUser').value.trim().toLowerCase();
+  const p = document.getElementById('loginPass').value;
+  const denial = document.getElementById('loginDenial');
+
+  if(u === 'admin' && p === 'admin2026'){
+    sesion = {nombre:'Israel Morochi', rol:'admin'};
+  } else if(u === 'docente' && p === 'docente'){
+    sesion = {nombre: (u.charAt(0).toUpperCase()+u.slice(1)), rol:'personal'};
+  } else {
+    denial.classList.add('show');
+    return;
+  }
+  denial.classList.remove('show');
+  entrarAlSistema();
+}
+
+function entrarAlSistema(){
+  document.getElementById('viewLogin').classList.add('hide');
+  document.getElementById('viewApp').classList.add('show');
+  document.getElementById('userStrip').style.display = 'flex';
+  document.getElementById('userNameLabel').textContent = sesion.nombre;
+  document.getElementById('userRoleLabel').textContent = sesion.rol === 'admin' ? 'administrador' : 'personal distrital';
+
+  const esAdmin = sesion.rol === 'admin';
+  document.getElementById('tabBandeja').classList.toggle('locked', !esAdmin);
+  document.getElementById('tabAdmin').classList.toggle('locked', !esAdmin);
+
+  renderInstructivos(instructivos);
+  renderComunicados('Todos');
+}
+
+function cerrarSesion(){
+  sesion = null;
+  document.getElementById('viewApp').classList.remove('show');
+  document.getElementById('viewLogin').classList.remove('hide');
+  document.getElementById('userStrip').style.display = 'none';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+  cambiarTab('instructivos');
+}
+
+/* ============ TABS ============ */
+document.getElementById('tabsRow').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.tab');
+  if(!btn) return;
+  cambiarTab(btn.dataset.tab);
+});
+
+function cambiarTab(nombre){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab === nombre));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+nombre).classList.add('active');
+}
+
+/* ============ PANEL 1: INSTRUCTIVOS ============ */
+function renderInstructivos(lista){
+  const cont = document.getElementById('listaInstructivos');
+  if(lista.length === 0){
+    cont.innerHTML = '<div class="empty-note">No se encontraron instructivos con esos filtros. Ajusta la búsqueda e inténtalo de nuevo.</div>';
+    return;
+  }
+  cont.innerHTML = lista.map(i => `
+    <div class="registry-item">
+      <div class="ri-main">
+        <div class="ri-title">${i.titulo}</div>
+        <div class="ri-meta"><span>Gestión ${i.gestion}</span><span>${i.nivel}</span><span>${i.tipo}</span></div>
+      </div>
+      <button class="ri-action" onclick="alert('Vista previa disponible una vez conectada la base de datos de archivos.')">Ver / descargar</button>
+    </div>
+  `).join('');
+}
+
+function filtrarInstructivos(){
+  const g = document.getElementById('fGestion').value;
+  const n = document.getElementById('fNivel').value;
+  const t = document.getElementById('fTipo').value;
+  const q = document.getElementById('fBusqueda').value.trim().toLowerCase();
+
+  const filtrado = instructivos.filter(i =>
+    (!g || i.gestion === g) &&
+    (!n || i.nivel === n) &&
+    (!t || i.tipo === t) &&
+    (!q || i.titulo.toLowerCase().includes(q))
+  );
+  renderInstructivos(filtrado);
+}
+
+/* ============ PANEL 2: COMUNICADOS ============ */
+document.getElementById('chipsComunicados').addEventListener('click', (e)=>{
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  document.querySelectorAll('#chipsComunicados .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  renderComunicados(chip.dataset.cat);
+});
+
+function renderComunicados(cat){
+  const cont = document.getElementById('listaComunicados');
+  const lista = cat === 'Todos' ? comunicados : comunicados.filter(c=>c.cat === cat);
+  if(lista.length === 0){
+    cont.innerHTML = '<div class="empty-note">No hay comunicados en esta categoría por el momento.</div>';
+    return;
+  }
+  cont.innerHTML = lista.map((c,idx) => `
+    <div class="comm-card" id="comm-${idx}">
+      <div class="comm-date">${c.fecha} · ${c.cat}</div>
+      <div class="comm-title">${c.titulo}</div>
+      <p class="comm-excerpt">${c.texto.slice(0,90)}…</p>
+      <div class="comm-detail">${c.texto}</div>
+      <button class="comm-toggle" onclick="toggleComunicado(${idx})">Leer más</button>
+    </div>
+  `).join('');
+}
+
+function toggleComunicado(idx){
+  const card = document.getElementById('comm-'+idx);
+  card.classList.toggle('open');
+  const btn = card.querySelector('.comm-toggle');
+  btn.textContent = card.classList.contains('open') ? 'Ver menos' : 'Leer más';
+}
+
+/* ============ PANEL 3: RECEPCIÓN ============ */
+function mostrarNombreArchivo(){
+  const input = document.getElementById('rArchivo');
+  const show = document.getElementById('fileNameShow');
+  show.textContent = input.files.length ? input.files[0].name : '';
+}
+
+function enviarDocumento(e){
+  e.preventDefault();
+  const codigo = 'REG-' + String(siguienteRegistro).padStart(4,'0');
+
+  bandeja.unshift({
+    codigo,
+    nombre: document.getElementById('rNombre').value + ' ' + document.getElementById('rApellido').value,
+    cargo: document.getElementById('rCargo').value,
+    unidad: document.getElementById('rUnidad').value,
+    tipo: document.getElementById('rTipo').value,
+    fecha: document.getElementById('rFecha').value || 'hoy',
+    estado: 'recibido',
+    desc: document.getElementById('rDescripcion').value,
+    obs: ''
+  });
+  siguienteRegistro++;
+
+  document.getElementById('confirmCode').textContent = codigo;
+  document.getElementById('confirmCodeInline').textContent = codigo;
+  document.getElementById('confirmBox').classList.add('show');
+  document.getElementById('formRecepcion').reset();
+  document.getElementById('fileNameShow').textContent = '';
+
+  if(sesion && sesion.rol === 'admin') renderBandeja();
+  return false;
+}
+
+/* ============ PIN ADMIN (bandeja / administración) ============ */
+function validarPin(cual){
+  const pin = document.getElementById('pin' + (cual === 'bandeja' ? 'Bandeja' : 'Admin')).value;
+  if(pin !== '2026'){
+    alert('PIN incorrecto. (PIN de demostración: 2026 — cámbialo antes de publicar.)');
+    return;
+  }
+  if(cual === 'bandeja'){
+    document.getElementById('gateBandeja').style.display = 'none';
+    document.getElementById('contenidoBandeja').style.display = 'block';
+    renderBandeja();
+  } else {
+    document.getElementById('gateAdmin').style.display = 'none';
+    document.getElementById('contenidoAdmin').style.display = 'block';
+  }
+}
+
+/* ============ PANEL 4: BANDEJA ============ */
+let seleccionActual = null;
+
+function renderBandeja(){
+  const tbody = document.getElementById('bandejaTbody');
+  tbody.innerHTML = bandeja.map((d, idx) => `
+    <tr onclick="abrirDetalle(${idx})" class="${seleccionActual===idx?'selected':''}">
+      <td style="font-family:var(--font-mono)">${d.codigo}</td>
+      <td>${d.nombre}<br><span style="color:var(--slate); font-size:11.5px;">${d.cargo}</span></td>
+      <td>${d.unidad}</td>
+      <td>${d.tipo}</td>
+      <td>${d.fecha}</td>
+      <td><span class="status ${d.estado}">${etiquetaEstado(d.estado)}</span></td>
+    </tr>
+  `).join('');
+}
+
+function etiquetaEstado(e){
+  return {recibido:'Recibido', revision:'En revisión', derivado:'Derivado', concluido:'Concluido', observado:'Observado'}[e] || e;
+}
+
+function abrirDetalle(idx){
+  seleccionActual = idx;
+  renderBandeja();
+  const d = bandeja[idx];
+  document.getElementById('drawerCodigo').textContent = d.codigo;
+  document.getElementById('drawerInfo').innerHTML = `
+    <div><span>Remitente</span>${d.nombre}</div>
+    <div><span>Cargo</span>${d.cargo}</div>
+    <div><span>Unidad educativa</span>${d.unidad}</div>
+    <div><span>Tipo de documento</span>${d.tipo}</div>
+    <div><span>Fecha</span>${d.fecha}</div>
+    <div><span>Descripción</span>${d.desc || '—'}</div>
+  `;
+  document.getElementById('drawerEstado').value = d.estado;
+  document.getElementById('drawerObs').value = d.obs || '';
+  document.getElementById('drawerBandeja').classList.add('show');
+  document.getElementById('saveNote').classList.remove('show');
+}
+
+function guardarEstado(){
+  if(seleccionActual === null) return;
+  bandeja[seleccionActual].estado = document.getElementById('drawerEstado').value;
+  bandeja[seleccionActual].obs = document.getElementById('drawerObs').value;
+  renderBandeja();
+  document.getElementById('saveNote').classList.add('show');
+}
+</script>
+
+</body>
+</html>
